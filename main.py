@@ -30,6 +30,9 @@ def main() -> None:
         raise ValueError(
             f"entry must be 1-{MAX_CHARS} characters, got {len(LINE)}"
         )
+    # One sentence on one line: no newline, exactly one full stop.
+    if "\n" in LINE or LINE.count(".") != 1:
+        raise ValueError("entry must be a single sentence on one line")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
